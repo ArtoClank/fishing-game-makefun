@@ -108,10 +108,10 @@ export function drawSidePanel(ctx, g) {
   ctx.fillStyle = '#22384a';
   ctx.fillRect(PANEL_X, 54, VIEW.w - PANEL_X, VIEW.h - 54);
   const x = PANEL_X + 18;
-  text(ctx, 'TACKLE', x, 92, 14, '#9fb8c8', 'left', 'bold');
+  text(ctx, 'TACKLE', x, 92, 15, '#9fb8c8', 'left', 'bold');
   const gearLine = (kind, y) => {
-    text(ctx, GEAR[kind].label, x, y, 15, '#cfe0ea');
-    text(ctx, GEAR[kind].tiers[g.gear[kind]].name, PANEL_X + 310, y, 15, '#ffffff', 'right', 'bold');
+    text(ctx, GEAR[kind].label, x, y, 16, '#cfe0ea');
+    text(ctx, GEAR[kind].tiers[g.gear[kind]].name, PANEL_X + 310, y, 16, '#ffffff', 'right', 'bold');
     for (let i = 0; i < 4; i++) {
       ctx.fillStyle = i <= g.gear[kind] ? '#f2b13c' : 'rgba(255,255,255,0.22)';
       ctx.beginPath(); ctx.arc(x + 8 + i * 17, y + 13, 4.6, 0, 7); ctx.fill();
@@ -123,11 +123,11 @@ export function drawSidePanel(ctx, g) {
 
   ctx.strokeStyle = 'rgba(255,255,255,0.16)';
   ctx.beginPath(); ctx.moveTo(x, 228); ctx.lineTo(PANEL_X + 310, 228); ctx.stroke();
-  text(ctx, `CREEL — ${g.creel.length} fish`, x, 254, 14, '#9fb8c8', 'left', 'bold');
-  text(ctx, `worth ${creelValue(g)} coins`, PANEL_X + 310, 254, 15, '#ffd97a', 'right', 'bold');
-  text(ctx, `Earned today: ${g.earnedToday} coins`, x, 278, 14.5, '#cfe0ea');
+  text(ctx, `CREEL — ${g.creel.length} fish`, x, 254, 15, '#9fb8c8', 'left', 'bold');
+  text(ctx, `worth ${creelValue(g)} coins`, PANEL_X + 310, 254, 16, '#ffd97a', 'right', 'bold');
+  text(ctx, `Earned today: ${g.earnedToday} coins`, x, 278, 15.5, '#cfe0ea');
 
-  text(ctx, 'CATCH LOG', x, 316, 14, '#9fb8c8', 'left', 'bold');
+  text(ctx, 'CATCH LOG', x, 316, 15, '#9fb8c8', 'left', 'bold');
   if (g.log.length === 0) {
     text(ctx, 'Nothing yet. The lake is', x, 346, 15, '#8fa9ba');
     text(ctx, 'keeping its secrets…', x, 368, 15, '#8fa9ba');
