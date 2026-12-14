@@ -181,7 +181,11 @@ export function updateFishing(g, dt, holding, rng) {
 function updateFight(g, dt, holding, rng) {
   const f = g.fight;
   const stats = gearStats(g);
-  const strength = f.fish.species.fight * (0.65 + Math.min(1.1, f.fish.kg / 3));
+  // A hooked fish tires: the longer the fight, the weaker its surges, so
+  // patience is rewarded and even a Moon Eel can be walked to the dock.
+  f.elapsed = (f.elapsed || 0) + dt;
+  const tired = Math.max(0.6, 1 - f.elapsed / 90);
+  const strength = f.fish.species.fight * (0.65 + Math.min(1.1, f.fish.kg / 3)) * tired;
   const running = g.now < f.runUntil;
   if (!running && g.now >= f.nextRun) {
     f.runUntil = g.now + 0.8 + rng() * 0.9;
@@ -190,15 +194,15 @@ function updateFight(g, dt, holding, rng) {
     if (rng() < 0.55) { f.jumpAt = g.now; sfx.splash(false); }
   }
   // tension: reeling and runs load the line, resting lets it breathe
-  let load = -26;
-  if (holding) load += 34 + strength * 22;
-  if (running) load += strength * 46;
-  if (!holding && !running) load -= 6;
+  let load = -30;
+  if (holding) load += 29 + strength * 15;
+  if (running) load += strength * 34;
+  if (!holding && !running) load -= 8;
   g.tension = Math.max(0, Math.min(stats.tensionCap + 30, g.tension + load * dt));
   // distance: reel gains line, runs take it back
-  if (holding) f.dist -= dt * (13 - strength * 3.4) * (g.tension > 88 ? 0.45 : 1);
-  if (running) f.dist += dt * strength * 8.5 * (holding ? 0.35 : 1);
-  if (!holding && !running) f.dist += dt * 1.6;
+  if (holding) f.dist -= dt * (13.5 - strength * 2.0) * (g.tension > 88 ? 0.5 : 1);
+  if (running) f.dist += dt * strength * 6.4 * (holding ? 0.3 : 1);
+  if (!holding && !running) f.dist += dt * 1.2;
   f.dist = Math.min(f.startDist + 26, f.dist);
   // slack line lets it shake free
   if (g.tension < 9) {
