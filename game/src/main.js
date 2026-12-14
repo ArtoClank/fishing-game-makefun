@@ -242,7 +242,7 @@ function drawAimMarker() {
   ctx.setLineDash([]);
 }
 
-// ---- screenshot staging (?shot=cover|bite|caught|shop) --------------------
+// ---- screenshot staging (?shot=cover|bite|caught|night|shop) --------------
 // Real game states, staged deterministically so the maker can photograph
 // the best moments. Not linked from the title screen.
 function stageShot(name) {
@@ -281,6 +281,21 @@ function stageShot(name) {
     g.creel.push(fish);
     g.log.unshift({ ...fish, when: 588, spot: 2 });
     g.caughtToday = 4;
+  } else if (name === 'night') {
+    // Last light over the Deep Channel: the rare Moon Eel on the line,
+    // buoys out, tension near the red — the dusk bite at its best.
+    g.minutes = 1122; g.spot = 2; g.phase = 'reeling';
+    const fish = { species: byId('eel'), kg: 2.14, cm: 88, coins: 141, trophy: true };
+    g.fight = {
+      fish, dist: 17, startDist: 82, x: 642, y: 518, heading: 1,
+      runUntil: 9999, nextRun: 9999, slack: 0, jumpAt: 0.05, seed: 7,
+    };
+    g.tension = 94;
+    g.banner = 'A Moon Eel! It fights like a rope that hates you.';
+    g.bannerUntil = 9999;
+    g.coins = 231;
+    g.caughtToday = 6;
+    g.earnedToday = 284;
   } else if (name === 'shop') {
     g.minutes = 1128; g.spot = 0; g.phase = 'shop';
     g.shopMessage = 'Glow Grubs bring the moon eels up at dusk.';
